@@ -1,0 +1,1105 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Latihan ASAS IPAS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Konsep: taman flora fauna oranye. Kartu daun, bunga, kupu-kupu, dan ikan berputar dalam ruang 3D; rubah kartun menemani murid memberi umpan balik. */
+:root {
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --surface-2: #ffedd5;
+  --line: #fdd5a8;
+  --fg: #3b1d08;
+  --muted: #7c4a1e;
+  --red: #c2410c;
+  --red-d: #7c2d12;
+  --c-pg: #c2410c;
+  --c-bs: #b45309;
+  --c-jd: #9a3412;
+  --c-pk: #a16207;
+  --c-is: #92400e;
+  --c-ur: #7c2d12;
+  --good: #15803d;
+  --bad: #be123c;
+  --accent: var(--c-pg);
+  --f-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.app { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding-bottom: 48px; }
+
+/* ---------- latar 3D ---------- */
+.space { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; perspective: 900px; background: radial-gradient(ellipse at 50% 0%, #ffe0bd 0%, var(--bg) 60%); }
+.stage { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease-out; opacity: .42; }
+.fl { position: absolute; left: var(--x); top: var(--y); transform-style: preserve-3d; animation: bob var(--bd) ease-in-out infinite alternate; }
+.sp { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: spinY var(--d) linear infinite; }
+.sp.rev { animation-direction: reverse; }
+.sp svg { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.sp svg + svg { transform: rotateY(180deg); }
+@keyframes spinY { from { transform: rotateX(14deg) rotateY(0deg); } to { transform: rotateX(14deg) rotateY(360deg); } }
+@keyframes bob { from { transform: translate3d(0, 0, var(--z)); } to { transform: translate3d(0, -26px, var(--z)); } }
+@keyframes spinB { from { transform: rotateX(-18deg) rotateY(360deg); } to { transform: rotateX(-18deg) rotateY(0deg); } }
+@keyframes penSpin { from { transform: rotateZ(var(--r)) rotateX(0deg); } to { transform: rotateZ(var(--r)) rotateX(360deg); } }
+.space.cheer .sp { animation-duration: 2.4s; }
+.space.shake .stage { animation: stageShake .5s ease; }
+@keyframes stageShake { 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 14px; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px; font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; letter-spacing: .01em; color: var(--red-d); }
+.cube-wrap { width: 30px; height: 30px; perspective: 140px; display: inline-block; margin: 4px; }
+.cube { position: relative; display: block; width: 30px; height: 30px; transform-style: preserve-3d; animation: cube 9s linear infinite; }
+.cube i { position: absolute; inset: 0; display: grid; place-items: center; font: 700 18px var(--f-display); font-style: normal; border: 2px solid var(--red); background: #fff; color: var(--red); }
+.cube i:nth-child(1) { transform: translateZ(15px); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(15px); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(15px); background: var(--red); color: #fff; }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(15px); background: var(--red); color: #fff; }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(15px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(15px); }
+@keyframes cube { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+.ico { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.top-r { display: flex; align-items: center; gap: 10px; }
+.score { font-family: var(--f-display); font-weight: 600; background: #fff; border: 2px solid var(--red); border-radius: 999px; padding: 4px 16px; white-space: nowrap; }
+.score b { margin-left: .35em; color: var(--red); font-size: 1.15em; display: inline-block; min-width: 1.2ch; text-align: center; }
+.score.bump b { animation: bump .5s ease; }
+@keyframes bump { 40% { transform: scale(1.5) rotate(-6deg); } }
+.btn { white-space: nowrap; font-family: var(--f-display); font-weight: 500; border: 2px solid var(--red); color: var(--red-d); background: #fff; border-radius: 12px; padding: 9px 18px; transition: transform .15s, background .15s, box-shadow .15s; }
+.btn:hover { background: var(--surface-2); transform: translateY(-2px); box-shadow: 0 6px 14px -8px var(--red); }
+.btn.primary { background: var(--red); color: #fff; border-color: var(--red); font-weight: 600; }
+.btn.primary:hover { background: var(--red-d); }
+.btn.big { font-size: 1.15rem; padding: 12px 28px; }
+.btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ---------- menu utama ---------- */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding-block: 12px 8px; }
+.eyebrow { font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.1rem, 7.4vw, 3.4rem); line-height: 1.06; margin: 6px 0 12px; text-wrap: balance; color: var(--red-d); }
+h1 span { color: var(--red); background: linear-gradient(transparent 62%, #fed7aa 62%); }
+.lead { color: var(--muted); max-width: 48ch; margin: 0; }
+.hero3d { position: relative; width: 290px; height: 210px; perspective: 800px; justify-self: center; }
+.ring3d { position: absolute; left: 50%; top: 40px; width: 84px; height: 112px; margin-left: -42px; transform-style: preserve-3d; animation: ringSpin 26s linear infinite; }
+@keyframes ringSpin { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+.rc { position: absolute; inset: 0; border-radius: 16px; background: #fff; border: 3px solid var(--red); padding: 10px; color: var(--red); transform: rotateY(calc(var(--i) * 60deg)) translateZ(112px); box-shadow: 0 8px 18px -8px rgba(124, 45, 18, .5); }
+.rc svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hfloor { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 40px; border-radius: 50%; background: radial-gradient(ellipse, rgba(194, 65, 12, .28), transparent 70%); }
+.mas .armL, .mas .armR { transform-box: fill-box; transform-origin: 50% 8%; transition: transform .25s; }
+.mas .mh { display: none; } .mas .ms { display: none; }
+.mas .mn { display: inline; }
+.mas.happy .mn, .mas.sad .mn { display: none; }
+.mas.happy .mh { display: inline; } .mas.sad .ms { display: inline; }
+.mas.happy { animation: jump .8s ease; }
+.mas.happy .armL { transform: rotate(150deg); } .mas.happy .armR { transform: rotate(-150deg); }
+.mas.sad { animation: nod .8s ease; }
+@keyframes jump { 30% { transform: translateY(-18px); } 55% { transform: translateY(0); } 75% { transform: translateY(-8px); } }
+@keyframes nod { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 80% { transform: rotate(-3deg); } }
+.fbwrap { display: flex; gap: 14px; align-items: flex-start; }
+.fbwrap .mas { flex: none; width: 64px; }
+.fbwrap .mas svg { width: 100%; height: auto; display: block; }
+.fbwrap .fbtxt { flex: 1; min-width: 0; }
+.txt { margin: 0 0 16px; padding: 12px 16px; border-left: 6px solid var(--red); background: var(--surface-2); border-radius: 0 14px 14px 0; font-weight: 600; }
+.txt p { margin: 0; }
+.txt p + p { margin-top: 4px; }
+.fig.swatch { width: 100%; max-width: 380px; height: auto; padding: 0; overflow: hidden; }
+.fig.ico { width: 140px; height: 140px; padding: 12px; }
+.fig.diag { width: 100%; max-width: 480px; height: auto; padding: 6px; }
+.fig.rambu { width: 120px; height: 120px; padding: 8px; }
+.cap { text-align: center; color: var(--muted); font-size: .88rem; margin: -8px 0 14px; }
+.card { background: rgba(255, 255, 255, .95); border: 2px solid var(--line); border-radius: 20px; padding: clamp(16px, 4vw, 28px); box-shadow: 0 20px 50px -32px var(--red); }
+.namebox { margin-top: 18px; }
+.namebox label { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; margin-bottom: 8px; }
+.namerow { display: flex; flex-wrap: wrap; gap: 12px; }
+.inp { flex: 1 1 220px; min-width: 0; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 1.1rem; font-weight: 700; }
+.inp::placeholder { color: #a07a55; font-weight: 600; }
+.inp:focus { border-color: var(--red); }
+.err { color: var(--bad); font-weight: 700; margin: 8px 0 0; min-height: 1.5em; }
+.note { color: var(--muted); font-size: .92rem; margin: 6px 0 0; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; margin: 22px 0 10px; color: var(--red-d); }
+.tbl-wrap { overflow-x: auto; }
+.tbl { border-collapse: collapse; width: 100%; min-width: 420px; }
+.tbl th, .tbl td { border: 2px solid var(--line); padding: 7px 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.tbl thead th { background: var(--red); color: #fff; font-family: var(--f-display); font-weight: 500; }
+.tbl td:first-child, .tbl th[scope="row"] { text-align: left; }
+.tbl tbody th { font-weight: 700; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 8px; vertical-align: -1px; }
+.tbl tfoot td { font-weight: 800; background: var(--surface-2); }
+.menu-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+
+/* ---------- soal ---------- */
+.qhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 6px 12px; }
+.chip { font-family: var(--f-display); font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 14px; }
+.count { color: var(--muted); font-weight: 700; }
+.who { color: var(--muted); font-weight: 700; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { flex: 1 1 140px; height: 12px; background: #fff; border-radius: 99px; overflow: hidden; border: 2px solid var(--red); }
+.bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width .4s; }
+.pts { font-family: var(--f-display); font-size: .9rem; color: var(--accent); margin: 0 0 6px; letter-spacing: .03em; font-weight: 500; }
+.qtext { font-weight: 700; font-size: clamp(1.1rem, 3.2vw, 1.35rem); line-height: 1.5; margin: 0 0 16px; text-wrap: pretty; }
+.fig { display: block; margin: 0 auto 16px; background: #fff; border: 2px solid var(--line); border-radius: 18px; color: var(--red); }
+.opts { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.opts.grid { grid-template-columns: repeat(2, 1fr); }
+.opt { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px 12px 12px; transition: transform .15s, border-color .15s, background .15s, opacity .2s; }
+.opt:not([disabled]):hover { border-color: var(--accent); transform: translateY(-2px) rotate(-.4deg); box-shadow: 0 8px 16px -12px var(--accent); }
+.opt:not([disabled]):active { transform: scale(.985); }
+.opt[disabled] { cursor: default; }
+.hex { flex: none; width: 42px; height: 42px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; color: #fff; background: var(--accent); border-radius: 50%; }
+.otext { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.otext .ico { display: block; width: 64px; height: 64px; color: var(--red); }
+.mark { flex: none; font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; width: 1.6rem; text-align: center; }
+.opt.correct { border-color: var(--good); background: #ecfdf3; animation: pop .45s ease; }
+.opt.correct .hex, .opt.correct .chk { background: var(--good); border-color: var(--good); }
+.opt.correct .mark { color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: #fff1f2; animation: shake .45s ease; }
+.opt.wrong .hex, .opt.wrong .chk { background: var(--bad); border-color: var(--bad); }
+.opt.wrong .mark { color: var(--bad); }
+.opt.missed { border: 2px dashed var(--good); }
+.opt.dim { opacity: .55; }
+.chk { flex: none; width: 34px; height: 34px; border-radius: 9px; border: 3px solid var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; color: #fff; }
+.opt.on .chk { background: var(--accent); }
+.opt.on { border-color: var(--accent); background: var(--surface-2); }
+@keyframes pop { 40% { transform: scale(1.03); } }
+@keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+.bs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bs .opt { justify-content: center; padding: 18px 12px; font-family: var(--f-display); font-weight: 600; font-size: 1.4rem; }
+.pairs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pair { display: grid; grid-template-columns: 1fr minmax(120px, 240px); gap: 12px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; }
+.pair .l { font-weight: 800; font-size: 1.05rem; overflow-wrap: anywhere; }
+.sel { width: 100%; background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 1.02rem; }
+.pair.ok { border-color: var(--good); background: #ecfdf3; }
+.pair.no { border-color: var(--bad); background: #fff1f2; }
+.pair .st { grid-column: 1 / -1; font-size: .95rem; font-weight: 700; }
+.pair.ok .st { color: var(--good); }
+.pair.no .st { color: var(--bad); }
+.parts { display: grid; gap: 14px; }
+.part label { display: block; font-weight: 800; margin-bottom: 6px; }
+.part .inp { width: 100%; flex: none; }
+.part.ok .inp { border-color: var(--good); background: #ecfdf3; }
+.part.no .inp { border-color: var(--bad); background: #fff1f2; }
+.part .st { font-weight: 700; font-size: .95rem; margin: 4px 0 0; }
+.part.ok .st { color: var(--good); }
+.part.no .st { color: var(--bad); }
+textarea.inp { min-height: 84px; resize: vertical; font-weight: 600; }
+.hint { color: var(--muted); font-size: .92rem; margin: 6px 0 0; }
+.checkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.fb { margin-top: 18px; border: 2px solid var(--line); border-left-width: 8px; border-radius: 14px; padding: 14px 18px; background: #fff; animation: rise2 .35s ease; }
+.fb.good { border-color: var(--good); background: #f4fdf7; }
+.fb.bad { border-color: var(--bad); background: #fff8f8; }
+.fb h3 { margin: 0 0 4px; font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; }
+.fb.good h3 { color: var(--good); }
+.fb.bad h3 { color: var(--bad); }
+.fb p { margin: 6px 0 0; }
+.fb .ans { font-weight: 800; }
+.fb h4 { margin: 12px 0 4px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; color: var(--red-d); }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+@keyframes rise2 { from { opacity: 0; transform: translateY(10px); } }
+.qnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.cf { position: fixed; width: 12px; height: 12px; z-index: 60; pointer-events: none; }
+
+/* ---------- daftar soal ---------- */
+.ov { position: fixed; inset: 0; z-index: 40; background: rgba(255, 247, 237, .98); overflow-y: auto; padding: max(18px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.ov-in { max-width: 760px; margin: 0 auto; }
+.ov-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ov h2 { margin: 6px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .9rem; margin: 4px 0 6px; }
+.legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--c, #fff); border: 2px solid var(--c, var(--line)); }
+.ng-title { font-family: var(--f-display); font-weight: 600; color: var(--c); margin: 16px 0 8px; }
+.ng { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.nq { height: 44px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-family: var(--f-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.nq.ok { background: #dcfce7; border-color: var(--good); color: var(--good); }
+.nq.no { background: #ffe4e6; border-color: var(--bad); color: var(--bad); }
+.nq.cur { outline: 3px solid var(--fg); outline-offset: 2px; }
+
+/* ---------- hasil ---------- */
+.res { text-align: center; padding-block: 12px; }
+.who-big { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 4px 0 0; overflow-wrap: anywhere; color: var(--red-d); }
+.ring { --p: 0; width: 200px; height: 200px; border-radius: 50%; margin: 12px auto 14px; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--p) * 1%), var(--surface-2) 0); position: relative; }
+.ring::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: #fff; }
+.ring div { position: relative; font-family: var(--f-display); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--red); }
+.ring small { display: block; font-size: 1rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
+.res h2 { margin: 8px 0; font-size: 1.6rem; }
+.formula { color: var(--muted); font-size: .95rem; margin: 0; }
+.rows { margin: 22px 0; text-align: left; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+
+[data-t="pg"] { --accent: var(--c-pg); }
+[data-t="bs"] { --accent: var(--c-bs); }
+[data-t="jd"] { --accent: var(--c-jd); }
+[data-t="pk"] { --accent: var(--c-pk); }
+[data-t="is"] { --accent: var(--c-is); }
+[data-t="ur"] { --accent: var(--c-ur); }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero3d { order: -1; justify-self: start; width: 200px; height: 180px; }
+  .rc { transform: rotateY(calc(var(--i) * 60deg)) translateZ(96px); }
+  .ring3d { width: 70px; height: 96px; margin-left: -35px; top: 36px; }
+  .brand-name { display: none; }
+  .score { padding: 4px 12px; }
+  .btn { padding: 10px 14px; }
+  .pair { grid-template-columns: 1fr; }
+  .sel { max-width: none; }
+  .who { max-width: 12ch; }
+  .opts.grid { gap: 8px; }
+  .opts.grid .opt { padding: 10px 8px; gap: 8px; }
+  .opts.grid .hex, .opts.grid .chk { width: 32px; height: 32px; font-size: .95rem; }
+  .opts.grid .mark { width: 1rem; font-size: 1.1rem; }
+  .otext .ico { width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="space" id="space" aria-hidden="true"><div class="batik"></div><div class="stage" id="stage"></div></div>
+<div class="app">
+  <header class="top">
+    <button class="brand" id="home" type="button" aria-label="Kembali ke menu utama">
+      <span class="cube-wrap" aria-hidden="true"><span class="cube"><i>I</i><i>P</i><i>A</i><i>S</i><i>I</i><i>P</i></span></span>
+      <span class="brand-name">Latihan ASAS IPAS</span>
+    </button>
+    <div class="top-r">
+      <div class="score" id="scorePill" hidden>Skor <b id="scoreNum">0</b></div>
+      <button class="btn" id="navBtn" type="button" hidden>Daftar soal</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="sStart" aria-labelledby="ttl">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Asesmen Sumatif Akhir Semester · Kelas IV SD</div>
+          <h1 id="ttl">Latihan <span>IPAS</span></h1>
+          <p class="lead">Ayo berlatih IPAS sambil mengenal tumbuhan, hewan, energi, gaya, dan alam sekitar kita. Kerjakan 50 soal sesuai kisi-kisi. Setelah menjawab, kamu langsung tahu benar atau salahnya.</p>
+        </div>
+        <div class="hero3d" aria-hidden="true"><div class="hfloor"></div><div class="ring3d" id="ring3d"></div></div>
+      </div>
+
+      <div class="card namebox">
+        <label for="nama">Tulis namamu dulu</label>
+        <div class="namerow">
+          <input class="inp" id="nama" type="text" maxlength="40" autocomplete="off" placeholder="Nama lengkap siswa" enterkeyhint="go">
+          <button class="btn primary big" id="startBtn" type="button">Mulai latihan</button>
+        </div>
+        <p class="err" id="nameErr" role="alert"></p>
+        <div class="menu-acts" id="resumeRow" hidden>
+          <span class="note" id="resumeNote"></span>
+          <button class="btn" id="newBtn" type="button">Mulai baru</button>
+        </div>
+        <p class="note">Jawabanmu tersimpan di perangkat ini. Jika nama diganti, latihan dimulai dari awal.</p>
+      </div>
+
+      <h2>Aturan dan skor</h2>
+      <div class="card">
+        <p style="margin-top:0">Setiap soal hanya bisa dijawab <b>satu kali</b>. Nilai akhir = jumlah skor × 100 ÷ skor maksimal (70).</p>
+        <div class="tbl-wrap"><table class="tbl" id="rules"></table></div>
+      </div>
+    </section>
+
+    <section id="sQuiz" hidden aria-label="Soal latihan">
+      <div class="qhead">
+        <span class="chip" id="chip">Bagian A</span>
+        <span class="count" id="count">Soal 1 dari 50</span>
+        <span class="who" id="who"></span>
+        <div class="bar" role="progressbar" aria-label="Soal yang sudah dijawab" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+      </div>
+      <div class="card">
+        <p class="pts" id="pts"></p>
+        <p class="qtext" id="qtext"></p>
+        <div id="fig"></div>
+        <div id="area"></div>
+        <div id="fb" role="status" aria-live="polite"></div>
+        <div class="qnav">
+          <button class="btn" id="prev" type="button">‹ Sebelumnya</button>
+          <button class="btn" id="next" type="button">Berikutnya ›</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sResult" hidden aria-labelledby="rttl">
+      <div class="card res">
+        <div class="eyebrow">Hasil latihan ASAS IPAS Kelas IV</div>
+        <p class="who-big" id="rName"></p>
+        <div class="ring" id="ring" role="img" aria-label="Nilai akhir"><div><span id="rScore">0</span><small>nilai akhir</small></div></div>
+        <h2 id="rttl">Kerja bagus!</h2>
+        <p class="formula" id="rFormula"></p>
+        <p class="lead" id="rMsg" style="margin:8px auto 0"></p>
+        <div class="rows"><div class="tbl-wrap"><table class="tbl" id="rTable"></table></div></div>
+        <div class="acts">
+          <button class="btn primary" id="rReview" type="button">Tinjau soal</button>
+          <button class="btn" id="rReset" type="button">Ulangi dari awal</button>
+          <button class="btn" id="rHome" type="button">Menu utama</button>
+        </div>
+        <p class="note" style="margin-top:14px">Foto layar halaman ini untuk diperlihatkan kepada gurumu.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Daftar soal" hidden>
+  <div class="ov-in">
+    <div class="ov-head"><h2>Daftar soal</h2><button class="btn" id="ovClose" type="button">Tutup</button></div>
+    <div class="legend"><span style="--c:var(--good)">Benar</span><span style="--c:var(--bad)">Salah</span><span>Belum dijawab</span></div>
+    <div id="ovBody"></div>
+    <div class="acts" style="margin-top:22px"><button class="btn primary" id="ovResult" type="button">Lihat skor</button></div>
+  </div>
+</div>
+
+<script>
+/* 50 soal ASAS IPAS Kelas IV, urutan dan bentuk soal mengikuti kisi-kisi. */
+const SOAL = [];
+function S(o) { SOAL.push(o); }
+const ICONS = {};
+
+/* ===== A. PILIHAN GANDA (1-20) ===== */
+S({ t: 'pg', txt: `Malam hari, Ayah menyalakan televisi di ruang keluarga. Layar televisi menyala dan terdengar suara berita.`,
+  q: `Bentuk energi yang dihasilkan televisi tersebut adalah ....`, c: `energi cahaya dan energi bunyi`, w: [`energi gerak dan energi kimia`, `energi panas dan energi gerak`, `energi kimia dan energi bunyi`],
+  e: [`Televisi menyala, jadi menghasilkan cahaya.`, `Televisi bersuara, jadi menghasilkan bunyi.`, `Energi listrik pada televisi berubah menjadi energi cahaya dan energi bunyi.`] });
+S({ t: 'pg', q: `Kelompok peralatan rumah tangga yang mengubah energi listrik menjadi energi panas adalah ....`, c: `setrika, kompor listrik, dan penanak nasi`, w: [`kipas angin, radio, dan setrika`, `radio, lampu, dan kipas angin`, `bel listrik, radio, dan pompa air`],
+  e: [`Alat yang terasa panas saat dipakai mengubah energi listrik menjadi energi panas.`, `Setrika, kompor listrik, dan penanak nasi menghasilkan panas untuk menyetrika dan memasak.`, `Kipas angin menghasilkan gerak, radio menghasilkan bunyi, dan bel menghasilkan bunyi.`] });
+S({ t: 'pg', fig: { t: 'diag', k: 'foto', label: 'Skema fotosintesis: cahaya matahari, karbon dioksida, dan air masuk ke daun; hasil 1 dan hasil 2 bertanda tanya' },
+  q: `Perhatikan skema fotosintesis berikut. Hasil dari proses tersebut adalah ....`, c: `glukosa dan oksigen`, w: [`air dan karbon dioksida`, `cahaya matahari dan klorofil`, `karbon dioksida dan glukosa`],
+  e: [`Bahan fotosintesis: cahaya matahari, karbon dioksida, dan air.`, `Hasil fotosintesis: glukosa (makanan) dan oksigen.`, `Air, karbon dioksida, dan cahaya adalah bahan, bukan hasil.`] });
+S({ t: 'pg', txt: `Bunga mawar milik Adi diletakkan di dalam lemari tertutup selama dua minggu. Setelah dibuka, daun mawar itu tampak pucat kekuningan dan layu.`,
+  q: `Penyebab daun mawar menjadi pucat dan layu adalah ....`, c: `mawar tidak mendapat cahaya matahari sehingga tidak bisa berfotosintesis`, w: [`mawar terlalu banyak mendapat cahaya matahari`, `mawar menghasilkan terlalu banyak oksigen`, `mawar tidak membutuhkan makanan`],
+  e: [`Tumbuhan membuat makanan lewat fotosintesis yang memerlukan cahaya matahari.`, `Di dalam lemari yang gelap, mawar tidak mendapat cahaya.`, `Karena tidak bisa membuat makanan, daunnya pucat dan layu.`] });
+S({ t: 'pg', txt: `Pada Pembangkit Listrik Tenaga Air (PLTA), air di bendungan yang tinggi dialirkan ke bawah. Aliran air memutar turbin, lalu turbin memutar generator sehingga menghasilkan listrik.`,
+  q: `Urutan perubahan bentuk energi pada PLTA yang benar adalah ....`, c: `energi potensial air – energi gerak – energi listrik`, w: [`energi listrik – energi gerak – energi potensial air`, `energi gerak – energi panas – energi listrik`, `energi cahaya – energi gerak – energi listrik`],
+  e: [`Air yang tinggi di bendungan menyimpan energi potensial.`, `Saat dialirkan, energi potensial menjadi energi gerak yang memutar turbin.`, `Generator mengubah energi gerak menjadi energi listrik.`] });
+S({ t: 'pg', txt: `Doni menendang bola yang diam di lapangan. Bola itu kemudian menggelinding.`,
+  q: `Pengaruh gaya pada kegiatan tersebut adalah ....`, c: `benda diam menjadi bergerak`, w: [`benda bergerak menjadi diam`, `bentuk benda berubah`, `arah gerak benda berbelok`],
+  e: [`Awalnya bola diam.`, `Setelah ditendang (diberi gaya), bola bergerak.`, `Jadi, gaya mengubah benda diam menjadi bergerak.`] });
+S({ t: 'pg', q: `Kegiatan yang menunjukkan bahwa gaya dapat mengubah arah gerak benda adalah ....`, c: `penjaga gawang menangkis bola sehingga bola berbelok arah`, w: [`menarik karet gelang sehingga memanjang`, `mendorong lemari yang semula diam`, `meremas kertas hingga menjadi bola`],
+  e: [`Mengubah arah gerak berarti benda yang bergerak berbelok arah.`, `Bola yang ditangkis penjaga gawang berbelok arah.`, `Karet memanjang dan kertas diremas berarti bentuk benda berubah, sedangkan lemari didorong berarti benda diam menjadi bergerak.`] });
+S({ t: 'pg', txt: `Roni ingin mobil mainannya meluncur lebih jauh di lantai.`,
+  q: `Cara yang tepat untuk memperkecil gaya gesek agar mobil meluncur lebih jauh adalah ....`, c: `menjalankan mobil di lantai yang licin dan rata`, w: [`menjalankan mobil di atas karpet kasar`, `menjalankan mobil di atas kerikil`, `menempelkan amplas pada roda mobil`],
+  e: [`Permukaan kasar membuat gaya gesek besar dan benda cepat berhenti.`, `Permukaan licin membuat gaya gesek kecil sehingga benda meluncur lebih jauh.`, `Jadi, pilih lantai yang licin dan rata.`] });
+S({ t: 'pg', fig: { t: 'diag', k: 'magnet', label: 'Dua magnet batang didekatkan. Magnet A berkutub U di kiri dan S di kanan. Magnet B kutub kiri bertanda tanya dan kutub kanan U. Keduanya saling tarik-menarik' },
+  q: `Perhatikan percobaan dua magnet batang. Kedua magnet saling tarik-menarik. Kutub yang bertanda tanya (?) adalah kutub ....`, c: `utara (U)`, w: [`selatan (S)`, `timur`, `barat`],
+  e: [`Kutub yang sama akan tolak-menolak, kutub yang berbeda akan tarik-menarik.`, `Ujung kanan magnet A adalah kutub S, dan kedua magnet tarik-menarik.`, `Jadi, kutub (?) pada magnet B harus berbeda dari S, yaitu kutub utara (U).`] });
+S({ t: 'pg', txt: `Di kelas ada benda-benda berikut: paku, penghapus karet, klip kertas besi, gunting besi, penggaris plastik, dan buku.`,
+  q: `Kelompok benda yang dapat ditarik kuat oleh magnet adalah ....`, c: `paku, klip kertas besi, dan gunting besi`, w: [`penghapus karet, penggaris plastik, dan buku`, `paku, buku, dan penggaris plastik`, `klip kertas besi, penghapus karet, dan buku`],
+  e: [`Benda yang ditarik kuat oleh magnet disebut benda magnetis (feromagnetik), misalnya yang terbuat dari besi.`, `Paku, klip besi, dan gunting besi ditarik magnet.`, `Karet, plastik, dan kertas tidak ditarik magnet.`] });
+S({ t: 'pg', q: `Ilmu yang mempelajari cara pembuatan serta teknik pemetaan peta disebut ....`, c: `kartografi`, w: [`geologi`, `meteorologi`, `astronomi`],
+  e: [`Orang yang membuat peta disebut kartografer.`, `Ilmunya disebut kartografi.`, `Geologi mempelajari batuan, meteorologi mempelajari cuaca, dan astronomi mempelajari benda langit.`] });
+S({ t: 'pg', txt: `Pada sebuah peta tertulis skala 1 : 500.000. Jarak dua kota pada peta adalah 4 cm.`,
+  q: `Jarak sebenarnya kedua kota tersebut adalah ....`, c: `20 km`, w: [`2 km`, `200 km`, `4 km`],
+  e: [`Skala 1 : 500.000 artinya 1 cm di peta sama dengan 500.000 cm di lapangan.`, `4 cm × 500.000 = 2.000.000 cm.`, `2.000.000 cm = 20.000 m = 20 km.`] });
+S({ t: 'pg', txt: `Sebuah wilayah memiliki permukaan tanah yang luas dan rata. Ketinggiannya kurang dari 200 meter di atas permukaan laut. Banyak sawah terbentang di wilayah itu.`,
+  q: `Bentang alam yang sesuai dengan ciri tersebut adalah ....`, c: `dataran rendah`, w: [`pegunungan`, `lembah`, `dataran tinggi`],
+  e: [`Dataran rendah luas, rata, dan tingginya kurang dari 200 m.`, `Karena tanahnya subur dan datar, cocok untuk sawah.`, `Pegunungan dan dataran tinggi letaknya jauh lebih tinggi.`] });
+S({ t: 'pg', txt: `Daerah tempat tinggal Pak Anto berada di tepi pantai. Lautnya luas dan banyak ikan.`,
+  q: `Mata pencaharian utama yang sesuai dengan daerah tersebut adalah ....`, c: `nelayan`, w: [`petani teh`, `penambang batu bara di hutan`, `peternak sapi perah di pegunungan`],
+  e: [`Mata pencaharian menyesuaikan bentang alam.`, `Di tepi pantai banyak ikan di laut, sehingga banyak penduduk menjadi nelayan.`, `Petani teh dan peternak sapi perah ada di daerah pegunungan yang sejuk.`] });
+S({ t: 'pg', txt: `Sebuah hutan di lereng bukit ditebang dan diubah menjadi perumahan. Warga di sekitarnya biasa mencari kayu bakar dan madu di hutan itu.`,
+  q: `Dampak lingkungan dan ekonomi yang akan dialami warga adalah ....`, c: `mudah terjadi banjir dan longsor, serta warga kehilangan sumber penghasilan`, w: [`udara menjadi lebih sejuk dan penghasilan warga bertambah`, `tanah semakin subur dan air selalu bersih`, `tidak ada dampak apa pun bagi warga`],
+  e: [`Pohon di hutan menahan air hujan dan tanah.`, `Jika hutan hilang, banjir dan longsor mudah terjadi.`, `Warga juga kehilangan kayu bakar dan madu, jadi sumber penghasilannya berkurang.`] });
+S({ t: 'pg', txt: `Sudah dua minggu hujan turun hampir setiap hari di bulan Desember. Udara terasa lembap dan langit sering mendung.`,
+  q: `Musim yang sedang berlangsung di Indonesia adalah musim ....`, c: `hujan`, w: [`kemarau`, `salju`, `semi`],
+  e: [`Hujan turun hampir setiap hari dan udara lembap.`, `Itu adalah ciri musim hujan, yang di Indonesia berlangsung kira-kira Oktober sampai April.`, `Indonesia tidak mengenal musim salju dan musim semi.`] });
+S({ t: 'pg', txt: `Awan itu tipis, berserabut seperti bulu, dan letaknya sangat tinggi di langit.`,
+  q: `Jenis awan yang sesuai dengan ciri tersebut adalah ....`, c: `awan cirrus`, w: [`awan cumulus`, `awan stratus`, `awan cumulonimbus`],
+  e: [`Awan cirrus tipis, berserabut, dan tinggi.`, `Cumulus menggumpal putih, stratus berlapis rata kelabu, cumulonimbus tebal dan menjulang.`] });
+S({ t: 'pg', txt: `Panas matahari masuk ke bumi. Sebagian panas dipantulkan kembali ke angkasa, tetapi sebagian lagi tertahan oleh lapisan gas di atmosfer sehingga bumi tetap hangat.`,
+  q: `Peristiwa yang dijelaskan pada pernyataan tersebut adalah ....`, c: `efek rumah kaca`, w: [`fotosintesis`, `gerhana matahari`, `hujan asam`],
+  e: [`Panas yang tertahan oleh lapisan gas di atmosfer membuat bumi hangat.`, `Peristiwa itu disebut efek rumah kaca.`, `Fotosintesis adalah proses tumbuhan membuat makanan.`] });
+S({ t: 'pg', txt: `Keluarga Dodi ke mana pun selalu naik mobil pribadi, meskipun tempatnya dekat. Di rumah, lampu dan pendingin ruangan dibiarkan menyala sepanjang hari.`,
+  q: `Tindakan yang tepat untuk mengurangi pencemaran udara adalah ....`, c: `berjalan kaki atau naik sepeda ke tempat dekat dan mematikan alat listrik yang tidak dipakai`, w: [`membeli mobil yang lebih besar`, `membakar sampah di halaman`, `menyalakan semua lampu agar rumah terang`],
+  e: [`Asap kendaraan dan pemakaian listrik berlebihan menambah gas karbon di udara.`, `Berjalan kaki atau bersepeda tidak menghasilkan asap.`, `Mematikan alat listrik yang tidak dipakai juga menghemat energi.`] });
+S({ t: 'pg', txt: `Data menunjukkan suhu rata-rata bumi terus naik karena gas rumah kaca bertambah banyak.`,
+  q: `Rantai dampak yang benar terhadap daerah pesisir adalah ....`, c: `suhu naik – es di kutub mencair – permukaan air laut naik – daerah pesisir tergenang`, w: [`suhu naik – permukaan air laut turun – pantai bertambah luas`, `suhu naik – es di kutub membeku – air laut naik – pesisir tergenang`, `suhu naik – hujan berhenti – air laut naik – pesisir kering`],
+  e: [`Suhu bumi naik membuat es di kutub mencair.`, `Air lelehan es menambah volume air laut sehingga permukaan air laut naik.`, `Akibatnya daerah pesisir dan permukiman nelayan bisa tergenang.`] });
+
+/* ===== B. BENAR / SALAH (21-25) ===== */
+S({ t: 'bs', txt: `Ibu memasak nasi dengan penanak nasi listrik. Adi menyalakan kipas angin dan menyetel radio.`, q: `Penanak nasi listrik mengubah energi listrik menjadi energi panas.`, k: true,
+  e: [`Penanak nasi menjadi panas untuk memasak nasi.`, `Itu adalah perubahan energi listrik menjadi energi panas. Pernyataan BENAR.`] });
+S({ t: 'bs', txt: `Ibu memasak nasi dengan penanak nasi listrik. Adi menyalakan kipas angin dan menyetel radio.`, q: `Kipas angin hanya mengubah energi listrik menjadi energi panas.`, k: false,
+  e: [`Kipas angin membuat baling-baling berputar.`, `Jadi, energi listrik berubah menjadi energi gerak, bukan hanya energi panas.`, `Pernyataan SALAH.`] });
+S({ t: 'bs', txt: `Tumbuhan hijau membuat makanan dengan fotosintesis. Zat hijau daun (klorofil) membantu menyerap cahaya matahari.`, q: `Pada siang hari, tumbuhan hijau menghasilkan gas karbon dioksida dari proses fotosintesis.`, k: false,
+  e: [`Saat fotosintesis, tumbuhan menyerap karbon dioksida.`, `Gas yang dihasilkan adalah oksigen.`, `Pernyataan SALAH.`] });
+S({ t: 'bs', fig: { t: 'diag', k: 'erk', label: 'Skema efek rumah kaca: sinar matahari masuk menembus lapisan gas, panas dari bumi sebagian lepas dan sebagian dipantulkan kembali ke bumi' },
+  q: `Perhatikan skema efek rumah kaca. Sinar matahari dapat masuk menembus atmosfer hingga ke permukaan bumi.`, k: true,
+  e: [`Pada skema, panah nomor 1 adalah sinar matahari yang masuk sampai permukaan bumi.`, `Pernyataan BENAR.`] });
+S({ t: 'bs', fig: { t: 'diag', k: 'erk', label: 'Skema efek rumah kaca: sinar matahari masuk menembus lapisan gas, panas dari bumi sebagian lepas dan sebagian dipantulkan kembali ke bumi' },
+  q: `Perhatikan skema efek rumah kaca. Gas rumah kaca memantulkan seluruh panas ke luar angkasa sehingga bumi menjadi dingin.`, k: false,
+  e: [`Gas rumah kaca memantulkan sebagian panas kembali ke bumi (panah 3).`, `Karena itu bumi tetap hangat.`, `Pernyataan SALAH.`] });
+
+/* ===== C. MENJODOHKAN (26-30) ===== */
+S({ t: 'jd', q: `Pasangkan setiap pernyataan tentang fotosintesis dengan istilah yang tepat!`,
+  left: [`Zat hijau daun yang menyerap cahaya matahari`, `Gas yang diserap tumbuhan dari udara`, `Gas yang dihasilkan tumbuhan dan dihirup manusia`, `Makanan hasil fotosintesis`],
+  right: [`Klorofil`, `Karbon dioksida`, `Oksigen`, `Glukosa`, `Nitrogen`], key: [0, 1, 2, 3],
+  e: [`Klorofil adalah zat hijau daun.`, `Tumbuhan menyerap karbon dioksida.`, `Tumbuhan menghasilkan oksigen.`, `Makanan hasil fotosintesis adalah glukosa.`] });
+S({ t: 'jd', q: `Pasangkan setiap peristiwa dengan jenis gaya yang bekerja!`,
+  left: [`Buah mangga jatuh dari tangkai ke tanah`, `Mendorong meja ke samping`, `Paku menempel pada magnet`, `Rem sepeda menghentikan putaran roda`],
+  right: [`Gaya otot`, `Gaya gesek`, `Gaya gravitasi`, `Gaya magnet`, `Gaya pegas`], key: [2, 0, 3, 1],
+  e: [`Mangga jatuh karena ditarik bumi: gaya gravitasi.`, `Mendorong meja memakai tenaga tubuh: gaya otot.`, `Paku menempel pada magnet: gaya magnet.`, `Rem menghentikan roda lewat gesekan: gaya gesek.`] });
+S({ t: 'jd', q: `Pasangkan setiap pernyataan dengan istilah bagian magnet yang tepat!`,
+  left: [`Bagian ujung magnet yang tarikannya paling kuat`, `Ujung magnet yang menunjuk ke arah utara bumi`, `Ujung magnet yang menunjuk ke arah selatan bumi`, `Daerah di sekitar magnet yang masih dipengaruhi gaya magnet`],
+  right: [`Kutub magnet`, `Kutub selatan`, `Kutub utara`, `Medan magnet`, `Gaya gravitasi`], key: [0, 2, 1, 3],
+  e: [`Kutub magnet adalah bagian ujung yang tarikannya paling kuat.`, `Ujung yang menunjuk utara adalah kutub utara, dan yang menunjuk selatan adalah kutub selatan.`, `Ruang di sekitar magnet yang masih berpengaruh disebut medan magnet.`] });
+S({ t: 'jd', q: `Pasangkan setiap pernyataan dengan nama komponen peta yang benar!`,
+  left: [`Penunjuk arah utara, selatan, timur, dan barat`, `Keterangan arti simbol dan warna pada peta`, `Perbandingan jarak pada peta dengan jarak sebenarnya`, `Nama yang menjelaskan isi peta`],
+  right: [`Skala`, `Legenda`, `Judul peta`, `Mata angin`, `Atlas`], key: [3, 1, 0, 2],
+  e: [`Mata angin menunjukkan arah.`, `Legenda menjelaskan arti simbol dan warna.`, `Skala membandingkan jarak peta dan jarak sebenarnya.`, `Judul peta menjelaskan isi peta.`] });
+S({ t: 'jd', q: `Pasangkan setiap aktivitas dengan gas rumah kaca utama yang dihasilkan!`,
+  left: [`Kendaraan bermotor membakar bensin`, `Sampah organik membusuk di tempat pembuangan`, `Kebocoran lemari es atau AC yang lama`, `Air laut menguap karena panas matahari`],
+  right: [`Karbon dioksida`, `Metana`, `CFC`, `Uap air`, `Oksigen`], key: [0, 1, 2, 3],
+  e: [`Pembakaran bensin menghasilkan karbon dioksida.`, `Sampah organik yang membusuk melepaskan gas metana.`, `Lemari es dan AC lama dapat melepaskan CFC.`, `Penguapan air laut menghasilkan uap air, yang juga gas rumah kaca.`] });
+
+/* ===== D. PILIHAN GANDA KOMPLEKS (31-35) ===== */
+S({ t: 'pk', q: `Pilih TIGA peralatan yang mengubah energi listrik menjadi energi bunyi!`,
+  o: [{ x: `Radio`, ok: 1 }, { x: `Bel listrik`, ok: 1 }, { x: `Pengeras suara`, ok: 1 }, { x: `Setrika listrik`, ok: 0 }],
+  e: [`Radio, bel listrik, dan pengeras suara menghasilkan bunyi.`, `Setrika listrik mengubah energi listrik menjadi energi panas.`] });
+S({ t: 'pk', q: `Pilih TIGA peristiwa yang menunjukkan manfaat gaya gesek bagi manusia!`,
+  o: [{ x: `Sepatu bergerigi tidak mudah tergelincir saat berjalan`, ok: 1 }, { x: `Ban motor mencengkeram jalan sehingga motor tidak mudah selip`, ok: 1 }, { x: `Menggosok kedua telapak tangan membuat tangan terasa hangat`, ok: 1 }, { x: `Sepatu cepat aus karena sering dipakai berjalan`, ok: 0 }],
+  e: [`Gaya gesek membuat kita tidak mudah tergelincir, ban tidak selip, dan menghasilkan panas.`, `Sepatu yang cepat aus adalah kerugian gaya gesek, bukan manfaat.`] });
+S({ t: 'pk', q: `Pilih TIGA contoh kenampakan alam di permukaan bumi!`,
+  o: [{ x: `Pegunungan`, ok: 1 }, { x: `Sungai`, ok: 1 }, { x: `Pantai`, ok: 1 }, { x: `Jembatan`, ok: 0 }],
+  e: [`Kenampakan alam terbentuk secara alami.`, `Pegunungan, sungai, dan pantai terbentuk oleh alam.`, `Jembatan dibuat oleh manusia.`] });
+S({ t: 'pk', txt: `Masyarakat di sebuah desa tinggal di daerah pegunungan yang sejuk dan subur.`, q: `Pilih TIGA mata pencaharian yang sesuai dengan kondisi geografis tersebut!`,
+  o: [{ x: `Petani sayuran`, ok: 1 }, { x: `Petani teh`, ok: 1 }, { x: `Peternak sapi perah`, ok: 1 }, { x: `Nelayan laut`, ok: 0 }],
+  e: [`Daerah pegunungan sejuk cocok untuk sayuran, teh, dan sapi perah.`, `Nelayan laut cocok di daerah pantai.`] });
+S({ t: 'pk', txt: `Suhu bumi terus meningkat karena perubahan iklim global. Murid-murid ingin ikut membantu dari sekolah.`, q: `Pilih TIGA tindakan nyata yang efektif dilakukan murid di sekolah!`,
+  o: [{ x: `Mematikan lampu dan kipas saat kelas kosong`, ok: 1 }, { x: `Menanam pohon dan merawatnya di halaman sekolah`, ok: 1 }, { x: `Memilah sampah dan tidak membakarnya`, ok: 1 }, { x: `Membakar sampah daun di halaman sekolah`, ok: 0 }],
+  e: [`Hemat listrik, menanam pohon, dan memilah sampah membantu mengurangi gas rumah kaca.`, `Membakar sampah melepas asap dan gas karbon ke udara.`] });
+
+/* ===== E. ISIAN SINGKAT (36-45) ===== */
+S({ t: 'is', q: `Sumber energi utama yang dibutuhkan tumbuhan untuk membuat makanan adalah ....`, hint: `Isi dengan dua kata.`, parts: [{ mode: 'kw', kw: [['cahaya matahari', 'sinar matahari', 'matahari']], show: 'cahaya matahari' }],
+  e: [`Tumbuhan membuat makanan lewat fotosintesis.`, `Energi yang dibutuhkan berasal dari cahaya matahari.`] });
+S({ t: 'is', txt: `Ayah menyalakan kipas angin. Baling-balingnya berputar.`, q: `Energi listrik pada kipas angin berubah menjadi energi ....`, parts: [{ mode: 'text', ans: ['gerak', 'energi gerak', 'kinetik', 'energi kinetik'], show: 'gerak' }],
+  e: [`Baling-baling kipas berputar.`, `Berputar berarti bergerak, jadi energi listrik berubah menjadi energi gerak.`] });
+S({ t: 'is', txt: `Hasil fotosintesis berupa glukosa. Sebagian glukosa diubah dan disimpan sebagai cadangan makanan di umbi, misalnya pada singkong dan ubi jalar.`, q: `Zat makanan yang disimpan sebagai cadangan makanan itu adalah ....`, hint: `Petunjuk: diawali huruf p.`, parts: [{ mode: 'text', ans: ['pati', 'amilum', 'zat tepung', 'tepung'], show: 'pati' }],
+  e: [`Singkong dan ubi mengandung banyak pati.`, `Pati adalah cadangan makanan tumbuhan.`] });
+S({ t: 'is', txt: `Anak-anak bermain di trampolin. Saat mereka melompat, trampolin menekan lalu mendorong mereka kembali ke atas.`, q: `Jenis gaya yang dimanfaatkan pada trampolin adalah gaya ....`, parts: [{ mode: 'text', ans: ['pegas', 'gaya pegas'], show: 'pegas' }],
+  e: [`Trampolin menekan dan kembali ke bentuk semula.`, `Kemampuan benda kembali ke bentuk semula adalah gaya pegas.`] });
+S({ t: 'is', txt: `Pak Ahmad menaburkan pasir di jalan yang licin karena hujan.`, q: `Tujuan kegiatan itu adalah agar gaya gesek menjadi lebih ....`, hint: `Besar atau kecil?`, parts: [{ mode: 'kw', kw: [['besar', 'bertambah', 'meningkat', 'diperbesar', 'naik', 'tinggi']], no: ['kecil'], show: 'besar' }],
+  e: [`Jalan licin gaya geseknya kecil sehingga kendaraan mudah tergelincir.`, `Pasir membuat permukaan kasar sehingga gaya gesek menjadi besar.`] });
+S({ t: 'is', txt: `Dina membuka aplikasi di ponselnya untuk mencari rute menuju rumah neneknya.`, q: `Peta yang digunakan Dina adalah peta ....`, hint: `Bukan peta kertas.`, parts: [{ mode: 'text', ans: ['digital', 'peta digital'], show: 'digital' }],
+  e: [`Peta di ponsel dan komputer disebut peta digital.`, `Peta di kertas disebut peta konvensional.`] });
+S({ t: 'is', q: `Pada peta, warna biru biasanya menunjukkan daerah ....`, parts: [{ mode: 'kw', kw: [['perairan', 'laut', 'air', 'sungai', 'danau', 'samudra']], show: 'perairan (laut, sungai, danau)' }],
+  e: [`Warna pada peta punya arti.`, `Biru berarti perairan seperti laut, sungai, dan danau.`, `Hijau dataran rendah, kuning dan cokelat dataran tinggi atau pegunungan.`] });
+S({ t: 'is', txt: `Awan itu berwarna putih, menggumpal seperti kapas, dengan dasar yang rata. Langit tampak cerah.`, q: `Jenis awan tersebut adalah awan ....`, parts: [{ mode: 'text', ans: ['cumulus', 'kumulus', 'awan cumulus'], show: 'cumulus' }],
+  e: [`Awan putih menggumpal seperti kapas adalah awan cumulus.`, `Biasanya muncul saat cuaca cerah.`] });
+S({ t: 'is', txt: `Indonesia terletak di sekitar garis khatulistiwa. Karena itu, Indonesia hanya memiliki dua musim, yaitu musim hujan dan musim kemarau.`, q: `Jenis iklim yang dimiliki Indonesia adalah iklim ....`, parts: [{ mode: 'text', ans: ['tropis', 'iklim tropis'], show: 'tropis' }],
+  e: [`Daerah di sekitar khatulistiwa beriklim tropis.`, `Iklim tropis hanya punya dua musim: hujan dan kemarau.`] });
+S({ t: 'is', txt: `Penebang liar menebang pohon di hutan lereng gunung hingga gundul. Saat hujan deras, tidak ada akar pohon yang menahan air.`, q: `Dampak yang paling mungkin terjadi adalah ....`, parts: [{ mode: 'kw', kw: [['banjir', 'longsor', 'tanah longsor', 'banjir bandang']], show: 'banjir atau tanah longsor' }],
+  e: [`Akar pohon menahan air dan tanah.`, `Jika hutan gundul, air mengalir deras dan tanah mudah bergerak.`, `Akibatnya terjadi banjir atau tanah longsor.`] });
+
+/* ===== F. URAIAN (46-50) ===== */
+S({ t: 'ur', q: `Sebutkan tiga zat atau bahan yang berkaitan dengan proses fotosintesis!`, hint: `Boleh bahan, hasil, atau zat penyerap cahaya.`,
+  parts: [{ lab: `Tiga zat atau bahan`, mode: 'kw', long: 1, hit: 3, kw: [['air', 'h2o'], ['karbon dioksida', 'karbondioksida', 'co2'], ['cahaya', 'sinar', 'matahari'], ['klorofil', 'zat hijau daun'], ['oksigen', 'o2'], ['glukosa', 'gula', 'zat makanan', 'pati']], show: 'Air, karbon dioksida, dan cahaya matahari (juga klorofil, glukosa, oksigen)' }],
+  e: [`Bahan fotosintesis: air, karbon dioksida, dan cahaya matahari.`, `Zat penyerap cahaya: klorofil.`, `Hasil fotosintesis: glukosa dan oksigen.`] });
+S({ t: 'ur', txt: `Dika kesulitan mendorong lemari di lantai semen yang kasar. Namun, saat lemari dialasi karpet plastik yang licin, lemari mudah didorong.`, q: `Mengapa lemari sulit didorong di lantai yang kasar? Jelaskan penyebabnya!`,
+  parts: [{ lab: `Penyebabnya`, mode: 'kw', long: 1, hit: 2, kw: [['gesek', 'gesekan'], ['kasar', 'besar', 'berat', 'permukaan']], show: 'Karena lantai kasar menimbulkan gaya gesek yang besar' }],
+  e: [`Permukaan kasar menimbulkan gaya gesek yang besar.`, `Gaya gesek melawan arah dorongan sehingga lemari sulit digeser.`, `Alas licin memperkecil gaya gesek sehingga lemari mudah didorong.`] });
+S({ t: 'ur', q: `Bandingkan dataran rendah dengan pegunungan! Tuliskan satu ciri masing-masing.`,
+  parts: [
+    { lab: `Ciri dataran rendah`, mode: 'kw', long: 1, kw: [['rendah', 'datar', 'rata', 'luas', 'sawah', 'panas', 'pesisir', 'dekat laut', 'kurang dari 200', 'padi', 'perkotaan', 'pabrik', 'subur']], show: 'Permukaannya rata dan rendah (kurang dari 200 m), cocok untuk sawah' },
+    { lab: `Ciri pegunungan`, mode: 'kw', long: 1, kw: [['tinggi', 'dingin', 'sejuk', 'lereng', 'curam', 'gunung', 'kebun teh', 'sayur', 'bukit', 'menjulang']], show: 'Letaknya tinggi, udaranya sejuk, dan lerengnya curam' }
+  ],
+  e: [`Dataran rendah: permukaan rata dan luas, tinggi kurang dari 200 m, cocok untuk sawah dan permukiman.`, `Pegunungan: letaknya tinggi, udara sejuk, lereng curam, cocok untuk kebun teh dan sayur.`] });
+S({ t: 'ur', txt: `Langit hari ini gelap. Awan menggumpal tebal dan menjulang tinggi seperti menara. Tidak lama kemudian turun hujan deras disertai petir.`, q: `Tuliskan jenis awan tersebut, lalu sebutkan tiga cirinya!`,
+  parts: [
+    { lab: `Jenis awan`, mode: 'kw', long: 0, kw: [['cumulonimbus', 'kumulonimbus', 'cumulo nimbus', 'kumulo nimbus', 'cb']], show: 'Awan cumulonimbus' },
+    { lab: `Tiga ciri awan tersebut`, mode: 'kw', long: 1, hit: 3, kw: [['gelap', 'hitam', 'kelabu tua', 'abu abu tua'], ['menggumpal', 'tebal', 'besar'], ['tinggi', 'menjulang', 'menara'], ['hujan deras', 'hujan lebat', 'hujan'], ['petir', 'guntur', 'kilat'], ['angin kencang', 'badai']], show: 'Gelap, menggumpal tebal dan menjulang tinggi, menimbulkan hujan deras dan petir' }
+  ],
+  e: [`Awan gelap, tebal, menjulang tinggi, dan menimbulkan hujan deras disertai petir adalah awan cumulonimbus.`, `Tiga cirinya: berwarna gelap, menggumpal tebal dan menjulang tinggi, serta menyebabkan hujan deras dan petir.`] });
+S({ t: 'ur', txt: `Keluarga Rani sering membakar sampah di halaman, ke mana-mana naik mobil pribadi, dan membiarkan AC menyala sepanjang hari. Aktivitas itu dapat meningkatkan efek rumah kaca.`, q: `Tuliskan tiga tindakan nyata dalam kehidupan sehari-hari untuk mengurangi dampaknya!`,
+  parts: [{ lab: `Tiga tindakan nyata`, mode: 'kw', long: 1, hit: 3, kw: [['hemat listrik', 'matikan lampu', 'mematikan lampu', 'matikan ac', 'mematikan ac', 'hemat energi', 'matikan alat', 'mematikan alat'], ['tanam pohon', 'menanam pohon', 'menanam', 'reboisasi', 'penghijauan'], ['sepeda', 'jalan kaki', 'berjalan kaki', 'angkutan umum', 'transportasi umum', 'naik bus', 'naik kereta', 'bersepeda'], ['tidak membakar', 'jangan membakar', 'pilah sampah', 'memilah sampah', 'daur ulang', 'kurangi sampah', 'mengurangi sampah', 'buang sampah pada tempatnya'], ['tas belanja', 'tas kain', 'kurangi plastik', 'mengurangi plastik', 'hemat kertas']], show: 'Menghemat listrik, menanam pohon, berjalan kaki atau bersepeda, dan tidak membakar sampah' }],
+  e: [`Hemat listrik dengan mematikan lampu dan AC yang tidak dipakai.`, `Menanam pohon agar karbon dioksida diserap.`, `Berjalan kaki, bersepeda, atau naik angkutan umum, dan tidak membakar sampah.`] });
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'asas-ipas4-v1';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TY = {
+    pg: { n: 'Pilihan Ganda', max: 1, wrong: 0, v: 'var(--c-pg)', pts: 'Benar skor 1' },
+    bs: { n: 'Benar / Salah', max: 1, wrong: 0, v: 'var(--c-bs)', pts: 'Benar skor 1' },
+    jd: { n: 'Menjodohkan', max: 1, wrong: 0, v: 'var(--c-jd)', pts: 'Semua pasangan benar: skor 1' },
+    pk: { n: 'Pilihan Ganda Kompleks', max: 1, wrong: 0, v: 'var(--c-pk)', pts: 'Semua pilihan tepat: skor 1' },
+    is: { n: 'Isian Singkat', max: 2, wrong: 0, v: 'var(--c-is)', pts: 'Benar skor 2' },
+    ur: { n: 'Uraian', max: 3, wrong: 1, v: 'var(--c-ur)', pts: 'Benar skor 3 · salah skor 1' }
+  };
+  var SEC = [
+    { k: 'A', t: 'pg', from: 0, to: 20 }, { k: 'B', t: 'bs', from: 20, to: 25 }, { k: 'C', t: 'jd', from: 25, to: 30 },
+    { k: 'D', t: 'pk', from: 30, to: 35 }, { k: 'E', t: 'is', from: 35, to: 45 }, { k: 'F', t: 'ur', from: 45, to: 50 }
+  ];
+  var N = SOAL.length;
+  var MAXSKOR = 0;
+  SOAL.forEach(function (q) { MAXSKOR += TY[q.t].max; });
+  var PRAISE = [
+    'Hebat sekali! Jawabanmu tepat.', 'Keren! Kamu ilmuwan cilik yang pintar.', 'Luar biasa! Pertahankan ya.',
+    'Mantap! Rasa ingin tahumu membuahkan hasil.', 'Tepat sekali! Kamu pantas diacungi jempol.',
+    'Bagus! Kamu teliti dan cerdas.', 'Pintar! Ayo lanjut ke soal berikutnya.',
+    'Benar! Rajin belajar memang membuahkan hasil.', 'Wow, jitu! Kamu hebat.', 'Sempurna! Kamu memahami materinya dengan baik.'
+  ];
+
+  /* ---------- acak posisi jawaban pilihan ganda (seed tetap, merata) ---------- */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  (function () {
+    var r = rng(20261201), bag = [];
+    SOAL.forEach(function (q, i) {
+      q.id = i;
+      if (q.t !== 'pg') { return; }
+      if (!bag.length) { bag = shuffle([0, 1, 2, 3], r); }
+      var p = bag.pop(), w = shuffle(q.w.slice(), r), wi = 0;
+      q.opts = [];
+      for (var k = 0; k < 4; k++) { q.opts.push(k === p ? q.c : w[wi++]); }
+      q.ci = p;
+    });
+  })();
+
+  /* ---------- pemeriksa jawaban isian ---------- */
+  function norm(x) {
+    return String(x || '').toLowerCase().replace(/[‐-―\-\/=+&]+/g, ' ').replace(/[.,;:!?"'()]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function has(t, w) {
+    w = norm(w);
+    if (w.length <= 3) { return (' ' + t + ' ').indexOf(' ' + w + ' ') > -1; }
+    return t.indexOf(w) > -1;
+  }
+  var QW = [['apa', 'apakah'], ['siapa'], ['mengapa', 'kenapa'], ['bagaimana'], ['kapan'], ['di mana', 'dimana'], ['berapa'], ['ke mana', 'kemana']];
+  function partOK(p, val) {
+    val = String(val || '').trim();
+    if (!val) { return false; }
+    var t = norm(val);
+    if (p.mode === 'kw') {
+      var words = t.split(' ').filter(Boolean);
+      if (p.min && words.length < p.min) { return false; }
+      if (p.re && !new RegExp(p.re).test(val.toLowerCase())) { return false; }
+      if (p.sent) {
+        var sn = val.split(/[.!?]+/).filter(function (x) { return x.trim().split(/\s+/).length >= 2; });
+        if (sn.length < p.sent) { return false; }
+      }
+      if (p.qw) {
+        var qn = QW.filter(function (g) { return g.some(function (w) { return has(t, w); }); }).length;
+        if (qn < p.qw) { return false; }
+      }
+      if (p.cnt) { var m = t.split(p.cnt[0]).length - 1; if (m < p.cnt[1]) { return false; } }
+      if ((p.no || []).some(function (n) { return has(t, n); })) { return false; }
+      if (p.ord) {
+        var last = -1;
+        for (var gi = 0; gi < p.kw.length; gi++) {
+          var best = -1;
+          p.kw[gi].forEach(function (w) { var ix = t.indexOf(norm(w)); if (ix > -1 && (best < 0 || ix < best)) { best = ix; } });
+          if (best < 0 || best < last) { return false; }
+          last = best;
+        }
+        return true;
+      }
+      if (p.hit) {
+        var hn = p.kw.filter(function (grp) { return grp.some(function (w) { return has(t, w); }); }).length;
+        return hn >= p.hit;
+      }
+      return p.kw.every(function (grp) { return grp.some(function (w) { return has(t, w); }); });
+    }
+    return p.ans.some(function (a) { return norm(a) === t; });
+  }
+  function partsOK(q, vals) { return q.parts.map(function (p, i) { return partOK(p, vals[i]); }); }
+
+  /* ---------- state ---------- */
+  var st = load(), pos = 0;
+  function load() {
+    try {
+      var j = JSON.parse(localStorage.getItem(LS) || '{}');
+      if (j && typeof j === 'object') { return { name: typeof j.name === 'string' ? j.name : '', ans: (j.ans && typeof j.ans === 'object') ? j.ans : {} }; }
+    } catch (e) { }
+    return { name: '', ans: {} };
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) { } }
+  function rec(i) { return st.ans[i]; }
+  function nDone() { var c = 0; for (var i = 0; i < N; i++) { if (st.ans[i]) { c++; } } return c; }
+  function total() { var s = 0; for (var i = 0; i < N; i++) { if (st.ans[i]) { s += st.ans[i].s; } } return s; }
+  function fmt(n) { return String(Number(n.toFixed(2))).replace('.', ','); }
+
+  /* ---------- helpers ---------- */
+  var $ = function (s) { return document.querySelector(s); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+  function secOf(i) { for (var k = 0; k < SEC.length; k++) { if (i >= SEC[k].from && i < SEC[k].to) { return SEC[k]; } } return SEC[0]; }
+  function show(which) {
+    ['sStart', 'sQuiz', 'sResult'].forEach(function (id) { $('#' + id).hidden = (id !== which); });
+    var inQ = which !== 'sStart';
+    $('#scorePill').hidden = !inQ; $('#navBtn').hidden = !inQ;
+    window.scrollTo(0, 0);
+  }
+  function setAccent(v) { document.documentElement.style.setProperty('--accent', v); }
+
+  /* ---------- gambar, bacaan, tokoh ---------- */
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function txtHTML(x) { return x ? '<blockquote class="txt">' + String(x).split('\n').map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</blockquote>' : ''; }
+  function icoSVG(k, cls, label) {
+    var I = ICONS[k]; if (!I) { return ''; }
+    return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 64 64" role="img" aria-label="' + (label || I.alt) + '">' + I.svg + '</svg>';
+  }
+  function isIcon(t) { return /^\[\[\w+\]\]$/.test(t); }
+  function hasIcon(arr) { return arr.some(isIcon); }
+  function plain(t) { return isIcon(t) ? ICONS[t.slice(2, -2)].alt : t; }
+  function optNode(t) {
+    var n = el('span', 'otext');
+    if (isIcon(t)) { n.innerHTML = icoSVG(t.slice(2, -2)); } else { n.textContent = t; }
+    return n;
+  }
+  /* gambar skema */
+  var G = 'font-family="Nunito, sans-serif" font-weight="700"';
+  function T(x, y, t, sz, col, anc) { return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 12) + '" fill="' + (col || '#3b1d08') + '" text-anchor="' + (anc || 'middle') + '" ' + G + '>' + esc(t) + '</text>'; }
+  function AR(x1, y1, x2, y2, col) {
+    var a = Math.atan2(y2 - y1, x2 - x1), hx = x2 - Math.cos(a) * 9, hy = y2 - Math.sin(a) * 9;
+    return '<path d="M' + x1 + ' ' + y1 + ' L' + hx + ' ' + hy + '" stroke="' + col + '" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="' + x2 + ',' + y2 + ' ' + (x2 - Math.cos(a - .45) * 12) + ',' + (y2 - Math.sin(a - .45) * 12) + ' ' + (x2 - Math.cos(a + .45) * 12) + ',' + (y2 - Math.sin(a + .45) * 12) + '" fill="' + col + '"/>';
+  }
+  var DIAG = {
+    foto: { vb: '0 0 360 220', svg: function () {
+      return '<circle cx="48" cy="36" r="18" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M48 8v8M48 56v8M20 36h8M68 36h8M28 16l6 6M62 50l6 6M68 16l-6 6M34 50l-6 6"/></g>' +
+        T(48, 80, 'Cahaya matahari', 11) + AR(66, 50, 140, 100, '#f59e0b') +
+        '<path d="M150 150 C140 90 200 60 250 70 C262 120 220 170 150 150 Z" fill="#84cc16" fill-opacity=".45" stroke="#4d7c0f" stroke-width="3"/><path d="M152 148 C180 120 215 98 248 72" stroke="#4d7c0f" stroke-width="2.5" fill="none"/>' + T(198, 124, 'Daun', 13, '#365314') +
+        T(52, 140, 'Karbon dioksida', 11) + T(52, 154, '(CO₂) dari udara', 11) + AR(100, 134, 160, 120, '#92400e') +
+        T(200, 205, 'Air (H₂O) dari akar', 11) + AR(200, 188, 196, 150, '#0e7490') +
+        '<rect x="270" y="48" width="84" height="30" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2.5"/>' + T(312, 68, 'Hasil 1 = ?', 12, '#7c2d12') + AR(250, 82, 276, 70, '#c2410c') +
+        '<rect x="270" y="120" width="84" height="30" rx="8" fill="#fff" stroke="#c2410c" stroke-width="2.5"/>' + T(312, 140, 'Hasil 2 = ?', 12, '#7c2d12') + AR(236, 128, 270, 134, '#c2410c');
+    } },
+    magnet: { vb: '0 0 360 120', svg: function () {
+      return '<rect x="12" y="34" width="70" height="44" fill="#c2410c"/><rect x="82" y="34" width="70" height="44" fill="#fed7aa"/><rect x="12" y="34" width="140" height="44" fill="none" stroke="#7c2d12" stroke-width="3"/>' + T(47, 63, 'U', 22, '#fff') + T(117, 63, 'S', 22, '#7c2d12') +
+        '<rect x="208" y="34" width="70" height="44" fill="#fff" stroke-dasharray="5 4"/><rect x="278" y="34" width="70" height="44" fill="#c2410c"/><rect x="208" y="34" width="140" height="44" fill="none" stroke="#7c2d12" stroke-width="3"/>' + T(243, 63, '?', 24, '#7c2d12') + T(313, 63, 'U', 22, '#fff') +
+        AR(158, 56, 196, 56, '#15803d') + AR(202, 56, 164, 56, '#15803d') + T(180, 26, 'saling tarik-menarik', 11, '#15803d') + T(180, 100, 'Magnet A (kiri) dan magnet B (kanan)', 11);
+    } },
+    erk: { vb: '0 0 360 240', svg: function () {
+      return '<circle cx="318" cy="32" r="20" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M318 4v8M290 32h8M338 8l-6 6M342 32h8"/></g>' + T(318, 68, 'Matahari', 11) +
+        '<ellipse cx="180" cy="270" rx="230" ry="80" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>' + T(180, 232, 'Permukaan bumi', 12, '#7c2d12') +
+        '<path d="M0 118 Q180 96 360 118" stroke="#c2410c" stroke-width="12" stroke-opacity=".3" fill="none"/><path d="M0 118 Q180 96 360 118" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 6" fill="none"/>' + T(120, 100, 'Lapisan gas rumah kaca', 11, '#7c2d12') +
+        AR(296, 56, 220, 190, '#f59e0b') + T(262, 140, '1', 15, '#b45309') +
+        AR(170, 196, 170, 20, '#dc2626') + T(190, 40, '2', 15, '#b91c1c') +
+        '<path d="M96 188 Q80 150 90 124" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>' + AR(90, 124, 56, 112, '#dc2626') + '<path d="M56 112 Q36 150 50 196" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/>' + AR(50, 196, 52, 204, '#dc2626') + T(34, 170, '3', 15, '#b91c1c') +
+        T(8, 16, '1 = sinar matahari masuk', 11, '#b45309', 'start') + T(8, 31, '2 = panas lepas ke angkasa', 11, '#b91c1c', 'start') + T(8, 46, '3 = panas dipantul balik', 11, '#b91c1c', 'start');
+    } }
+  };
+  function figHTML(f) {
+    if (!f) { return ''; }
+    if (f.t === 'diag') { var d = DIAG[f.k]; return '<svg class="fig diag" viewBox="' + d.vb + '" role="img" aria-label="' + esc(f.label) + '">' + d.svg() + '</svg>'; }
+    return '';
+  }
+  /* ikon flora dan fauna */
+  var FF = {
+    daun: '<path d="M10 54 C6 24 30 8 56 8 C58 36 40 58 10 54 Z" fill="currentColor" fill-opacity=".2"/><path d="M10 54 C26 40 38 28 52 12"/>',
+    bunga: '<circle cx="32" cy="32" r="7" fill="currentColor"/><ellipse cx="32" cy="14" rx="7" ry="10" fill="currentColor" fill-opacity=".2"/><ellipse cx="32" cy="50" rx="7" ry="10" fill="currentColor" fill-opacity=".2"/><ellipse cx="14" cy="32" rx="10" ry="7" fill="currentColor" fill-opacity=".2"/><ellipse cx="50" cy="32" rx="10" ry="7" fill="currentColor" fill-opacity=".2"/>',
+    kupu: '<path d="M32 16 V50"/><path d="M32 30 C20 6 4 12 8 28 C10 38 24 38 32 32 Z" fill="currentColor" fill-opacity=".2"/><path d="M32 30 C44 6 60 12 56 28 C54 38 40 38 32 32 Z" fill="currentColor" fill-opacity=".2"/><path d="M32 35 C22 38 14 52 22 56 C28 58 32 46 32 40 Z" fill="currentColor" fill-opacity=".2"/><path d="M32 35 C42 38 50 52 42 56 C36 58 32 46 32 40 Z" fill="currentColor" fill-opacity=".2"/>',
+    ikan: '<path d="M6 32 C18 14 40 14 50 32 C40 50 18 50 6 32 Z" fill="currentColor" fill-opacity=".2"/><path d="M50 32 L60 20 V44 Z" fill="currentColor" fill-opacity=".2"/><circle cx="19" cy="29" r="2.4" fill="currentColor"/><path d="M28 22 Q32 32 28 42"/>',
+    burung: '<path d="M8 40 C8 22 24 14 38 20 C44 12 54 14 54 22 L60 24 L54 28 C54 44 38 54 24 52 C14 50 8 46 8 40 Z" fill="currentColor" fill-opacity=".2"/><circle cx="46" cy="21" r="2" fill="currentColor"/><path d="M16 38 C24 34 32 38 36 44"/>',
+    kumbang: '<ellipse cx="32" cy="36" rx="18" ry="20" fill="currentColor" fill-opacity=".2"/><path d="M32 16 V56"/><circle cx="32" cy="14" r="7"/><circle cx="24" cy="32" r="3" fill="currentColor"/><circle cx="40" cy="32" r="3" fill="currentColor"/><circle cx="24" cy="46" r="3" fill="currentColor"/><circle cx="40" cy="46" r="3" fill="currentColor"/>',
+    pohon: '<path d="M32 58 V34"/><circle cx="32" cy="22" r="16" fill="currentColor" fill-opacity=".2"/><path d="M32 44 L24 38 M32 40 L40 34"/>',
+    siput: '<path d="M6 52 H52 C58 52 58 44 52 44"/><circle cx="30" cy="34" r="14" fill="currentColor" fill-opacity=".2"/><path d="M30 34 m-6 0 a6 6 0 1 1 6 6"/><path d="M52 44 V30 M46 44 V32"/>'
+  };
+  function ffSVG(k) { return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FF[k] + '</svg>'; }
+  /* rubah kartun penemani umpan balik */
+  function foxSVG() {
+    var s3 = '<svg viewBox="0 0 100 100" role="img" aria-label="Rubah kartun">';
+    s3 += '<path d="M44 14 C40 6 38 0 46 8 C52 10 56 10 56 10 C58 4 62 2 58 14" fill="#4d7c0f" opacity="0"/>';
+    s3 += '<path d="M50 22 C48 10 40 6 36 8 C40 12 42 16 42 22 Z" fill="#65a30d"/><path d="M50 22 C54 12 60 8 66 10 C62 14 60 18 58 22 Z" fill="#84cc16"/>';
+    s3 += '<polygon points="14,46 18,12 40,30" fill="#ea580c"/><polygon points="86,46 82,12 60,30" fill="#ea580c"/><polygon points="20,38 22,20 34,30" fill="#fed7aa"/><polygon points="80,38 78,20 66,30" fill="#fed7aa"/>';
+    s3 += '<ellipse cx="50" cy="56" rx="38" ry="32" fill="#f97316"/>';
+    s3 += '<path d="M12 62 Q30 52 50 72 Q70 52 88 62 Q80 90 50 90 Q20 90 12 62 Z" fill="#fff7ed"/>';
+    s3 += '<circle cx="34" cy="50" r="4.4" fill="#3b1d08"/><circle cx="66" cy="50" r="4.4" fill="#3b1d08"/><circle cx="35.4" cy="48.6" r="1.4" fill="#fff"/><circle cx="67.4" cy="48.6" r="1.4" fill="#fff"/>';
+    s3 += '<ellipse cx="50" cy="64" rx="5" ry="3.6" fill="#3b1d08"/>';
+    s3 += '<path class="mn" d="M43 72 Q50 77 57 72" stroke="#3b1d08" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    s3 += '<path class="mh" d="M41 70 Q50 85 59 70 Z" fill="#3b1d08"/><path class="mh" d="M46 77 Q50 80 54 77 Q50 75 46 77 Z" fill="#fb7185"/>';
+    s3 += '<path class="ms" d="M43 78 Q50 70 57 78" stroke="#3b1d08" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    return s3 + '</svg>';
+  }
+  function icoSVG() { return ''; }
+  function isIcon() { return false; }
+  function hasIcon() { return false; }
+  function plain(t) { return t; }
+  function optNode(t) { return el('span', 'otext', t); }
+
+  /* ---------- latar 3D: kartu flora dan fauna berputar ---------- */
+  (function bg() {
+    var stage = $('#stage'), small = window.innerWidth < 640, i, keys = Object.keys(FF);
+    var seed = 23; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var cols = ['#ea580c', '#c2410c', '#f59e0b', '#9a3412', '#65a30d'];
+    var n = small ? 6 : 10;
+    for (i = 0; i < n; i++) {
+      var fl = el('div', 'fl'), sp = el('div', 'sp' + (i % 2 ? ' rev' : '')), sz = 46 + Math.round(rnd() * 34);
+      fl.style.cssText = '--x:' + Math.round(rnd() * 88 + 2) + '%;--y:' + Math.round(rnd() * 86 + 4) + '%;--z:' + Math.round(rnd() * 300 - 150) + 'px;--bd:' + (5 + rnd() * 5).toFixed(1) + 's;';
+      sp.style.cssText = '--s:' + sz + 'px;--c:' + cols[i % cols.length] + ';--d:' + (12 + rnd() * 12).toFixed(1) + 's;';
+      sp.innerHTML = ffSVG(keys[i % keys.length]) + ffSVG(keys[i % keys.length]);
+      fl.appendChild(sp); stage.appendChild(fl);
+    }
+    var ring = $('#ring3d');
+    ['daun', 'kupu', 'bunga', 'ikan', 'burung', 'kumbang'].forEach(function (k, j) {
+      var c = el('div', 'rc'); c.style.setProperty('--i', j); c.innerHTML = ffSVG(k); ring.appendChild(c);
+    });
+    if (!reduce) {
+      var raf = 0, px = 0, py = 0;
+      window.addEventListener('pointermove', function (e) {
+        px = (e.clientX / window.innerWidth - .5) * 2; py = (e.clientY / window.innerHeight - .5) * 2;
+        if (!raf) { raf = requestAnimationFrame(function () { raf = 0; stage.style.transform = 'rotateY(' + (px * 5).toFixed(2) + 'deg) rotateX(' + (-py * 4).toFixed(2) + 'deg)'; }); }
+      }, { passive: true });
+    }
+  })();
+  function react(ok) {
+    if (reduce) { return; }
+    var sp = $('#space'), c = ok ? 'cheer' : 'shake';
+    sp.classList.remove('cheer', 'shake'); void sp.offsetWidth; sp.classList.add(c);
+    setTimeout(function () { sp.classList.remove(c); }, ok ? 1400 : 600);
+  }
+
+  /* ---------- menu utama ---------- */
+  function renderRules() {
+    var t = $('#rules'), h = '<thead><tr><th scope="col">Bagian</th><th scope="col">Soal</th><th scope="col">Jumlah</th><th scope="col">Skor per soal</th><th scope="col">Skor maks.</th></tr></thead><tbody>';
+    SEC.forEach(function (s) {
+      var n = s.to - s.from, T = TY[s.t];
+      h += '<tr><th scope="row"><span class="dot" style="--c:' + T.v + '"></span>' + s.k + '. ' + T.n + '</th><td>' + (s.from + 1) + '–' + s.to + '</td><td>' + n + '</td><td>' + (s.t === 'ur' ? '3 (salah 1)' : T.max) + '</td><td>' + n * T.max + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td colspan="2">Total</td><td>' + N + '</td><td></td><td>' + MAXSKOR + '</td></tr></tfoot>';
+    t.innerHTML = h;
+  }
+  function home() {
+    closeNav(); setAccent('var(--c-pg)');
+    $('#nama').value = st.name || '';
+    var d = nDone(), row = $('#resumeRow');
+    row.hidden = !(d > 0 && st.name);
+    if (!row.hidden) { $('#resumeNote').textContent = 'Tersimpan: ' + st.name + ', ' + d + ' dari ' + N + ' soal terjawab.'; }
+    $('#startBtn').textContent = d > 0 && st.name ? 'Lanjutkan latihan' : 'Mulai latihan';
+    $('#nameErr').textContent = ''; newArmed = false; $('#newBtn').textContent = 'Mulai baru';
+    show('sStart');
+  }
+  var newArmed = false;
+  function begin() {
+    var name = $('#nama').value.replace(/\s+/g, ' ').trim();
+    if (!name) { $('#nameErr').textContent = 'Tulis namamu dulu ya, lalu tekan Mulai.'; $('#nama').focus(); return; }
+    if (st.name && st.name.toLowerCase() !== name.toLowerCase() && nDone() > 0) { st = { name: name, ans: {} }; }
+    st.name = name; save();
+    pos = 0;
+    for (var i = 0; i < N; i++) { if (!st.ans[i]) { pos = i; break; } }
+    if (nDone() === N) { showResult(); return; }
+    show('sQuiz'); renderQ();
+  }
+
+  /* ---------- tampilan soal ---------- */
+  var LET = ['A', 'B', 'C', 'D'];
+  function updateTop() {
+    var d = nDone();
+    $('#scoreNum').textContent = total();
+    $('#barFill').style.width = (d / N * 100) + '%';
+    $('#barWrap').setAttribute('aria-valuenow', Math.round(d / N * 100));
+  }
+  function renderQ() {
+    var q = SOAL[pos], sec = secOf(pos), T = TY[q.t], r = rec(pos);
+    $('#sQuiz').setAttribute('data-t', q.t); setAccent(T.v);
+    $('#chip').textContent = 'Bagian ' + sec.k + ' · ' + T.n;
+    $('#count').textContent = 'Soal ' + (pos + 1) + ' dari ' + N;
+    $('#who').textContent = st.name;
+    $('#pts').textContent = T.pts;
+    $('#qtext').textContent = q.q;
+    $('#fig').innerHTML = txtHTML(q.txt) + figHTML(q.fig);
+    updateTop();
+    var area = $('#area'); area.textContent = ''; $('#fb').textContent = '';
+    if (q.t === 'pg') { buildPG(q, area); }
+    else if (q.t === 'bs') { buildBS(q, area); }
+    else if (q.t === 'jd') { buildJD(q, area); }
+    else if (q.t === 'pk') { buildPK(q, area); }
+    else { buildParts(q, area); }
+    if (r) { lock(q, r, false); }
+    $('#prev').disabled = pos === 0;
+    var nx = $('#next'); nx.textContent = pos === N - 1 ? 'Lihat skor' : 'Berikutnya ›';
+    nx.classList.toggle('primary', !!r);
+  }
+  function checkBtn(onclick) {
+    var row = el('div', 'checkrow'), b = el('button', 'btn primary', 'Periksa jawaban'); b.type = 'button'; b.id = 'checkBtn';
+    b.addEventListener('click', onclick); row.appendChild(b);
+    var msg = el('span', 'err', ''); msg.id = 'chkMsg'; msg.setAttribute('role', 'alert'); row.appendChild(msg);
+    return row;
+  }
+  function buildPG(q, area) {
+    var ol = el('ol', 'opts' + (hasIcon(q.opts) ? ' grid' : '')); ol.setAttribute('aria-label', 'Pilihan jawaban');
+    q.opts.forEach(function (t, i) {
+      var li = document.createElement('li'), b = el('button', 'opt'); b.type = 'button';
+      b.appendChild(el('span', 'hex', LET[i])); b.appendChild(optNode(t)); b.appendChild(el('span', 'mark', ''));
+      b.addEventListener('click', function (ev) { submit(i, ev); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    area.appendChild(ol);
+  }
+  function buildBS(q, area) {
+    var box = el('div', 'bs');
+    [[true, 'Benar'], [false, 'Salah']].forEach(function (x) {
+      var b = el('button', 'opt'); b.type = 'button';
+      b.appendChild(el('span', 'otext', x[1])); b.appendChild(el('span', 'mark', ''));
+      b.style.justifyContent = 'center';
+      b.addEventListener('click', function (ev) { submit(x[0], ev); });
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  }
+  function buildJD(q, area) {
+    var ul = el('ul', 'pairs');
+    q.left.forEach(function (lt, i) {
+      var li = el('li', 'pair'), l = el('span', 'l', lt), sel = document.createElement('select');
+      sel.className = 'sel'; sel.id = 'jd' + i; sel.setAttribute('aria-label', 'Pasangan untuk ' + lt);
+      var o0 = el('option', '', '— pilih —'); o0.value = '-1'; sel.appendChild(o0);
+      q.right.forEach(function (rt, k) { var o = el('option', '', rt); o.value = String(k); sel.appendChild(o); });
+      li.appendChild(l); li.appendChild(sel); ul.appendChild(li);
+    });
+    area.appendChild(ul);
+    area.appendChild(checkBtn(function (ev) {
+      var v = q.left.map(function (_, i) { return Number($('#jd' + i).value); });
+      if (v.some(function (x) { return x < 0; })) { $('#chkMsg').textContent = 'Pilih pasangan untuk semua baris dulu ya.'; return; }
+      submit(v, ev);
+    }));
+  }
+  function buildPK(q, area) {
+    var ol = el('ol', 'opts' + (hasIcon(q.o.map(function (o) { return o.x; })) ? ' grid' : '')); ol.setAttribute('aria-label', 'Pilihan jawaban, boleh lebih dari satu');
+    q.o.forEach(function (o, i) {
+      var li = document.createElement('li'), b = el('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.i = i;
+      var chk = el('span', 'chk', ''); b.appendChild(chk); b.appendChild(optNode(o.x)); b.appendChild(el('span', 'mark', ''));
+      b.addEventListener('click', function () { var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); chk.textContent = on ? '✓' : ''; $('#chkMsg').textContent = ''; });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    area.appendChild(ol);
+    area.appendChild(checkBtn(function (ev) {
+      var v = q.o.map(function (_, i) { return document.querySelector('#area .opt[data-i="' + i + '"]').classList.contains('on'); });
+      if (!v.some(Boolean)) { $('#chkMsg').textContent = 'Pilih minimal satu jawaban dulu ya.'; return; }
+      submit(v, ev);
+    }));
+  }
+  function buildParts(q, area) {
+    var wrap = el('div', 'parts');
+    q.parts.forEach(function (p, i) {
+      var d = el('div', 'part');
+      if (p.lab) { var lb = el('label', '', p.lab); lb.htmlFor = 'pt' + i; d.appendChild(lb); }
+      var inp = document.createElement(p.long ? 'textarea' : 'input'); if (!p.long) { inp.type = 'text'; } inp.className = 'inp'; inp.id = 'pt' + i; inp.autocomplete = 'off';
+      inp.setAttribute('autocapitalize', 'sentences');
+      inp.setAttribute('aria-label', p.lab || 'Jawabanmu'); inp.placeholder = 'Ketik jawabanmu';
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !p.long) { e.preventDefault(); $('#checkBtn').click(); } });
+      d.appendChild(inp); wrap.appendChild(d);
+    });
+    area.appendChild(wrap);
+    if (q.hint) { area.appendChild(el('p', 'hint', q.hint)); }
+    area.appendChild(checkBtn(function (ev) {
+      var vals = q.parts.map(function (_, i) { return $('#pt' + i).value.trim(); });
+      if (vals.some(function (x) { return !x; })) { $('#chkMsg').textContent = 'Isi semua jawaban dulu ya.'; return; }
+      submit({ p: vals }, ev);
+    }));
+  }
+
+  /* ---------- menilai ---------- */
+  function grade(q, v) {
+    var ok = false;
+    if (q.t === 'pg') { ok = v === q.ci; }
+    else if (q.t === 'bs') { ok = v === q.k; }
+    else if (q.t === 'jd') { ok = q.key.every(function (k, i) { return v[i] === k; }); }
+    else if (q.t === 'pk') { ok = q.o.every(function (o, i) { return !!v[i] === !!o.ok; }); }
+    else { ok = partsOK(q, v.p).every(Boolean); }
+    var T = TY[q.t];
+    return { v: v, ok: ok, s: ok ? T.max : T.wrong };
+  }
+  function submit(v, ev) {
+    var q = SOAL[pos];
+    if (rec(pos)) { return; }
+    var r = grade(q, v); st.ans[pos] = r; save();
+    lock(q, r, true);
+    updateTop(); $('#next').classList.add('primary');
+    if (r.ok) {
+      var pill = $('#scorePill'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+      var b = ev && ev.target && ev.target.getBoundingClientRect ? ev.target.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+      burst(b.left + Math.min(b.width, 240) / 2, b.top + b.height / 2);
+    }
+    react(r.ok);
+    var fb = $('#fb');
+    setTimeout(function () { try { fb.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) { } }, 60);
+  }
+  function correctText(q) {
+    if (q.t === 'pg') { return LET[q.ci] + '. ' + plain(q.opts[q.ci]); }
+    if (q.t === 'bs') { return q.k ? 'Benar' : 'Salah'; }
+    if (q.t === 'jd') { return q.left.map(function (l, i) { return l + ' → ' + q.right[q.key[i]]; }).join('; '); }
+    if (q.t === 'pk') { return q.o.filter(function (o) { return o.ok; }).map(function (o) { return plain(o.x); }).join(' | '); }
+    return q.parts.map(function (p) { return (p.lab ? p.lab + ': ' : '') + p.show; }).join('; ');
+  }
+  function lock(q, r, fresh) {
+    var area = $('#area'), T = TY[q.t], i;
+    var cls = function (e, c) { e.classList.add(c); if (!fresh) { e.style.animation = 'none'; } };
+    if (q.t === 'pg') {
+      area.querySelectorAll('.opt').forEach(function (b, k) {
+        b.disabled = true; var mk = b.querySelector('.mark');
+        if (k === q.ci) { cls(b, 'correct'); mk.textContent = '✓'; } else if (k === r.v) { cls(b, 'wrong'); mk.textContent = '✗'; } else { b.classList.add('dim'); }
+      });
+    } else if (q.t === 'bs') {
+      area.querySelectorAll('.opt').forEach(function (b, k) {
+        var val = k === 0; b.disabled = true; var mk = b.querySelector('.mark');
+        if (val === q.k) { cls(b, 'correct'); mk.textContent = '✓'; } else if (val === r.v) { cls(b, 'wrong'); mk.textContent = '✗'; } else { b.classList.add('dim'); }
+      });
+    } else if (q.t === 'jd') {
+      area.querySelectorAll('.pair').forEach(function (li, k) {
+        var sel = li.querySelector('select'); sel.value = String(r.v[k]); sel.disabled = true;
+        var good = r.v[k] === q.key[k]; li.classList.add(good ? 'ok' : 'no');
+        li.appendChild(el('span', 'st', good ? '✓ Pasangan benar' : '✗ Pasangan yang benar: ' + q.right[q.key[k]]));
+      });
+      var cb = $('#checkBtn'); if (cb) { cb.parentNode.remove(); }
+    } else if (q.t === 'pk') {
+      area.querySelectorAll('.opt').forEach(function (b, k) {
+        b.disabled = true; var mk = b.querySelector('.mark'), chk = b.querySelector('.chk'), on = !!r.v[k], ok = !!q.o[k].ok;
+        chk.textContent = on ? '✓' : '';
+        if (on && ok) { cls(b, 'correct'); mk.textContent = '✓'; } else if (on && !ok) { cls(b, 'wrong'); mk.textContent = '✗'; }
+        else if (!on && ok) { b.classList.add('missed'); mk.textContent = '!'; } else { b.classList.add('dim'); }
+      });
+      var cb2 = $('#checkBtn'); if (cb2) { cb2.parentNode.remove(); }
+    } else {
+      var pk2 = partsOK(q, r.v.p);
+      q.parts.forEach(function (p, k) {
+        var inp = $('#pt' + k); inp.value = r.v.p[k]; inp.disabled = true;
+        var good = pk2[k], d = inp.parentNode; d.classList.add(good ? 'ok' : 'no');
+        d.appendChild(el('p', 'st', good ? '✓ Benar' : '✗ Jawaban yang benar: ' + p.show));
+      });
+      var cb3 = $('#checkBtn'); if (cb3) { cb3.parentNode.remove(); }
+    }
+    var fb = $('#fb'); fb.textContent = '';
+    var box = el('div', 'fb ' + (r.ok ? 'good' : 'bad')); if (!fresh) { box.style.animation = 'none'; }
+    var wrap = el('div', 'fbwrap'), mas = el('div', 'mas ' + (fresh ? (r.ok ? 'happy' : 'sad') : (r.ok ? 'happy' : 'sad')));
+    if (!fresh) { mas.style.animation = 'none'; }
+    mas.innerHTML = foxSVG(); wrap.appendChild(mas);
+    var tx = el('div', 'fbtxt'); wrap.appendChild(tx); box.appendChild(wrap);
+    if (r.ok) {
+      tx.appendChild(el('h3', '', 'Benar! Skor +' + r.s));
+      tx.appendChild(el('p', '', PRAISE[(q.id * 7 + (fresh ? Math.floor(Math.random() * 3) : 0)) % PRAISE.length]));
+    } else {
+      tx.appendChild(el('h3', '', 'Belum tepat. Skor ' + r.s));
+      var p1 = el('p'); p1.appendChild(document.createTextNode('Jawaban yang benar: ')); p1.appendChild(el('span', 'ans', correctText(q))); tx.appendChild(p1);
+      tx.appendChild(el('h4', '', 'Pembahasan'));
+      var ol = el('ol', 'steps'); q.e.forEach(function (x) { ol.appendChild(el('li', '', x)); }); tx.appendChild(ol);
+    }
+    fb.appendChild(box);
+  }
+  function burst(x, y) {
+    if (reduce || !document.body.animate) { return; }
+    var cols = ['#c2410c', '#f59e0b', '#ea580c', '#7c2d12', '#fdba74'];
+    var shapes = ['polygon(50% 0, 100% 100%, 0 100%)', 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)'];
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('i'); s.className = 'cf'; s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.background = cols[i % cols.length]; s.style.clipPath = shapes[i % 3]; document.body.appendChild(s);
+      var a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 120;
+      var an = s.animate([
+        { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+        { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d + 40) + 'px) rotate(' + (Math.random() * 540 - 270) + 'deg) scale(.3)', opacity: 0 }
+      ], { duration: 800 + Math.random() * 500, easing: 'cubic-bezier(.15,.8,.3,1)' });
+      an.onfinish = (function (n) { return function () { n.remove(); }; })(s);
+    }
+  }
+  function go(d) {
+    var n = pos + d;
+    if (n < 0) { return; }
+    if (n >= N) { showResult(); return; }
+    pos = n; renderQ(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- daftar soal ---------- */
+  function openNav() {
+    var body = $('#ovBody'); body.textContent = '';
+    SEC.forEach(function (s) {
+      var T = TY[s.t], t = el('div', 'ng-title', 'Bagian ' + s.k + ' · ' + T.n); t.style.setProperty('--c', T.v); body.appendChild(t);
+      var g = el('div', 'ng');
+      for (var i = s.from; i < s.to; i++) {
+        (function (i) {
+          var r = rec(i), b = el('button', 'nq', String(i + 1)); b.type = 'button';
+          b.setAttribute('aria-label', 'Soal ' + (i + 1) + (r ? (r.ok ? ', benar' : ', salah') : ', belum dijawab'));
+          if (r) { b.classList.add(r.ok ? 'ok' : 'no'); }
+          if (i === pos && !$('#sQuiz').hidden) { b.classList.add('cur'); }
+          b.addEventListener('click', function () { pos = i; closeNav(); show('sQuiz'); renderQ(); });
+          g.appendChild(b);
+        })(i);
+      }
+      body.appendChild(g);
+    });
+    $('#ov').hidden = false; $('#ovClose').focus();
+  }
+  function closeNav() { $('#ov').hidden = true; }
+
+  /* ---------- hasil ---------- */
+  var resetArmed = false;
+  function showResult() {
+    closeNav();
+    var sk = total(), nilai = sk * 100 / MAXSKOR, d = nDone();
+    setAccent('var(--good)'); show('sResult');
+    $('#scoreNum').textContent = sk;
+    $('#rName').textContent = st.name || 'Siswa';
+    $('#rScore').textContent = fmt(nilai);
+    $('#ring').style.setProperty('--p', nilai.toFixed(1));
+    $('#rFormula').textContent = 'Skor ' + sk + ' dari ' + MAXSKOR + ' · Nilai = ' + sk + ' × 100 ÷ ' + MAXSKOR + ' = ' + fmt(nilai);
+    var ttl, msg;
+    if (d < N) { ttl = 'Latihan belum selesai'; msg = 'Baru ' + d + ' dari ' + N + ' soal yang dijawab. Soal yang belum dijawab dihitung skor 0. Lanjutkan dulu untuk mendapat nilai akhir.'; }
+    else if (nilai >= 85) { ttl = 'Luar biasa, kamu hebat!'; msg = 'Nilaimu sangat tinggi. Pertahankan semangat belajarmu dan cintai budaya Indonesia.'; }
+    else if (nilai >= 70) { ttl = 'Bagus sekali!'; msg = 'Sedikit lagi sempurna. Baca ulang pembahasan soal yang salah, lalu coba lagi.'; }
+    else if (nilai >= 50) { ttl = 'Terus semangat!'; msg = 'Kamu sudah separuh jalan. Pelajari pembahasan soal yang salah supaya makin paham.'; }
+    else { ttl = 'Jangan menyerah!'; msg = 'Setiap soal yang salah adalah kesempatan belajar. Baca pembahasannya, lalu ulangi latihan.'; }
+    $('#rttl').textContent = ttl; $('#rMsg').textContent = msg;
+    var h = '<thead><tr><th scope="col">Bagian</th><th scope="col">Benar</th><th scope="col">Skor</th></tr></thead><tbody>';
+    SEC.forEach(function (s) {
+      var T = TY[s.t], n = s.to - s.from, ben = 0, sc = 0, i;
+      for (i = s.from; i < s.to; i++) { if (rec(i)) { sc += rec(i).s; if (rec(i).ok) { ben++; } } }
+      h += '<tr><th scope="row"><span class="dot" style="--c:' + T.v + '"></span>' + s.k + '. ' + T.n + '</th><td>' + ben + ' / ' + n + '</td><td>' + sc + ' / ' + n * T.max + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><td>Jumlah</td><td></td><td>' + sk + ' / ' + MAXSKOR + '</td></tr></tfoot>';
+    $('#rTable').innerHTML = h;
+    $('#rReview').textContent = d < N ? 'Lanjutkan latihan' : 'Tinjau soal';
+    resetArmed = false; $('#rReset').textContent = 'Ulangi dari awal';
+  }
+
+  /* ---------- peristiwa ---------- */
+  $('#home').addEventListener('click', home);
+  $('#navBtn').addEventListener('click', openNav);
+  $('#ovClose').addEventListener('click', closeNav);
+  $('#ovResult').addEventListener('click', showResult);
+  $('#prev').addEventListener('click', function () { go(-1); });
+  $('#next').addEventListener('click', function () { go(1); });
+  $('#startBtn').addEventListener('click', begin);
+  $('#nama').addEventListener('keydown', function (e) { if (e.key === 'Enter') { begin(); } });
+  $('#nama').addEventListener('input', function () { $('#nameErr').textContent = ''; });
+  $('#newBtn').addEventListener('click', function () {
+    if (!newArmed) { newArmed = true; this.textContent = 'Yakin? Klik sekali lagi'; return; }
+    st = { name: '', ans: {} }; save(); home();
+  });
+  $('#rHome').addEventListener('click', home);
+  $('#rReview').addEventListener('click', function () {
+    var p = 0, d = nDone();
+    for (var i = 0; i < N; i++) { if (!rec(i)) { p = i; break; } }
+    pos = d < N ? p : 0; show('sQuiz'); renderQ();
+  });
+  $('#rReset').addEventListener('click', function () {
+    if (!resetArmed) { resetArmed = true; this.textContent = 'Yakin? Klik sekali lagi'; return; }
+    st.ans = {}; save(); pos = 0; show('sQuiz'); renderQ();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    if (!$('#ov').hidden) { if (e.key === 'Escape') { closeNav(); } return; }
+    if ($('#sQuiz').hidden) { return; }
+    var tg = e.target && e.target.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') { return; }
+    var q = SOAL[pos], k = e.key.toLowerCase();
+    if (q.t === 'pg' && k.length === 1) {
+      var idx = 'abcd'.indexOf(k); if (idx < 0 && '1234'.indexOf(k) > -1) { idx = Number(k) - 1; }
+      if (idx > -1) { submit(idx); return; }
+    }
+    if (q.t === 'bs' && (k === 'b' || k === 's')) { submit(k === 'b'); return; }
+    if (e.key === 'ArrowRight') { go(1); } else if (e.key === 'ArrowLeft') { go(-1); }
+  });
+
+  renderRules();
+  home();
+})();
+
+</script>
+
+</body></html>
